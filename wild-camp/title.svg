@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 338">
+ <defs>
+  <path id="tree" d="M0 0 -15 31 -9 29 -22 50 -13 48 -28 69 -5 66 -5 77 5 77 5 66 28 69 13 48 22 50 9 29 15 31Z"/>
+  <g id="i"><path d="M0 2h19v46L43 1h18v82H42V38L18 83H0Z"/></g>
+  <g id="k"><path d="M0 1h20v32h5L40 0h22L42 40l21 43H40L25 51h-5v32H0Z"/></g>
+  <g id="letters" fill-rule="evenodd">
+   <g fill="#fff3d2" transform="translate(72 110) scale(1.07 1.15)">
+    <path d="M0 64h7Q16 46 16 1h49v63h7v32H54V83H17v13H0ZM28 64h17V18H34q0 25-6 46"/>
+    <use href="#i" x="77"/><use href="#k" x="146"/><use href="#i" x="215"/><use href="#i" x="284"/>
+    <path d="M294-17l13-3q8 12 16 0l13 3q-4 15-21 15t-21-15"/>
+   </g>
+   <g fill="#ffac37" transform="translate(18 222) scale(1.03 1.06)">
+    <use href="#k"/>
+    <path d="M67 0h49v17H87v15h25v17H87v17h30v17H67Z"/>
+    <path d="M124 1h22l15 37 15-37h22v82h-19V38l-14 31h-9l-13-31v45h-19Z"/>
+    <path d="M206 0h59v83h-20V18h-19v65h-20Z"/>
+    <use href="#i" x="273"/>
+    <path d="M342 1h20v31h20V1h20v82h-20V50h-20v33h-20ZM410 1h54v18h-33v64h-21Z"/>
+   </g>
+  </g>
+ </defs>
+ <g transform="rotate(-3 260 175)" stroke-linejoin="round">
+  <g fill="#ffac37" stroke="#ffac37" stroke-width="5" stroke-linecap="round">
+   <circle cx="257" cy="74" r="35"/>
+   <path d="M257 27V9m-22 22-7-14m-10 27-15-11m76-2 7-14m10 27 14-11"/>
+  </g>
+  <path fill="#fff3d2" stroke="#102f2b" stroke-width="7" d="M119 102 198 51l21 15 29-21 40 31 24-17 83 46Z"/>
+  <path fill="#102f2b" d="m130 104 68-47-23 30 23-12 13 10 37-34-25 39 23-14 21 15-7-12 28 13 24-26-7 18 14-3 70 23Z"/>
+  <g fill="#fff3d2" stroke="#102f2b" stroke-width="4">
+   <use href="#tree" transform="translate(139 29) scale(.98)"/><use href="#tree" transform="translate(99 54) scale(.72)"/>
+   <use href="#tree" transform="translate(374 37) scale(.91)"/><use href="#tree" transform="translate(412 61) scale(.64)"/>
+  </g>
+  <use href="#letters" transform="translate(0 7)" stroke="#092421" stroke-width="17"/>
+  <use href="#letters" stroke="#102f2b" stroke-width="14"/>
+  <use href="#letters"/>
+  <path fill="#ffb544" d="m54 132-30-13-5 10 34 10ZM51 153l-41-2 1 11 40-3ZM458 136l33-12 3 9-35 9ZM462 156l42-1-2 11-40-4Z"/>
+ </g>
+</svg>

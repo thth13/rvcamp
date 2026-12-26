@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Дикий кемпинг</title>
+    <meta name="description" content="Кемпинг у лесного озера в браузере: автодом, мангал, костёр и дорога вокруг озера." />
+    <link rel="icon" href="./camper.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <svg id="icons" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+      <defs>
+        <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" /></symbol>
+        <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></symbol>
+        <symbol id="book" viewBox="0 0 24 24">
+          <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" />
+        </symbol>
+        <symbol id="sound" viewBox="0 0 24 24">
+          <path d="M3 9h4l6-5v16l-6-5H3ZM16 9q3 3 0 6m3-9q6 6 0 12" />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM17 10l5 5m0-5-5 5" /></symbol>
+        <symbol id="settings" viewBox="0 0 24 24">
+          <path
+            d="m10 2-.7 2.4-2 .9-2.5-.7-2.2 4 1.9 1.8v3.2l-1.9 1.8 2.2 4 2.5-.7 2 .9L10 22h4l.7-2.4 2-.9 2.5.7 2.2-4-1.9-1.8v-3.2l1.9-1.8-2.2-4-2.5.7-2-.9L14 2Z"
+          />
+          <circle cx="12" cy="12" r="3.7" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+      </defs>
+    </svg>
+    <main id="menu">
+      <header>
+        <a id="games" href="/"><svg><use href="#back" /></svg>Выбрать другую игру</a>
+        <div class="row">
+          <button id="audio" aria-label="Звук">
+            <svg><use href="#sound" /></svg></button
+          ><button id="options" aria-label="Настройки">
+            <svg><use href="#settings" /></svg>
+          </button>
+        </div>
+      </header>
+      <section id="home">
+        <img class="logo" src="./title.svg" alt="Дикий кемпинг" />
+        <button class="big primary" id="start">
+          <svg><use href="#play" /></svg>Начать игру
+        </button>
+        <button id="help">
+          <svg><use href="#book" /></svg>Как играть
+        </button>
+      </section>
+    </main>
+    <div id="hud" hidden>
+      <div class="hudTop"><span id="burgers"></span><button id="pause" aria-label="Меню">☰</button></div>
+      <div id="bearing" hidden><span id="needle">↑</span><span id="distance"></span></div>
+      <div id="crosshair"></div>
+      <div id="prompt"></div>
+      <div id="controls"></div>
+      <div id="touch" hidden>
+        <div id="pad"><i></i></div>
+        <div id="actions"></div>
+      </div>
+    </div>
+    <dialog id="dialog">
+      <button id="closeDialog" aria-label="Закрыть">
+        <svg><use href="#close" /></svg>
+      </button>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

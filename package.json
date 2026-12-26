@@ -1,0 +1,26 @@
+{
+  "name": "rvcamp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@fontsource-variable/golos-text": "^6.0.0",
+    "@fontsource-variable/nunito": "^6.0.0",
+    "@fontsource/dela-gothic-one": "^6.0.0",
+    "three": "^0.188.0",
+    "three-170": "npm:three@0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}
