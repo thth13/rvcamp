@@ -14,9 +14,18 @@ const ownThree = {
   },
 };
 
+// Картинка превью и канонический адрес должны быть полными ссылками. На Vercel домен берётся
+// из окружения сборки, свой адрес можно задать переменной SITE_URL.
+const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL || 'rvcamp.vercel.app';
+const site = (process.env.SITE_URL || `https://${domain}`).replace(/\/+$/, '');
+const siteUrl = {
+  name: 'site-url',
+  transformIndexHtml: { order: 'pre', handler: (html) => html.replaceAll('%SITE_URL%', site) },
+};
+
 export default defineConfig({
   appType: 'mpa',
-  plugins: [ownThree],
+  plugins: [ownThree, siteUrl],
   server: { port: 8420 },
   preview: { port: 8420 },
   optimizeDeps: { exclude: ['three-170'] },

@@ -1,38 +1,41 @@
-# Лагерь у озера
+# Lakeside Camp
 
-Две браузерные 3D-игры про кемпинг на одном сайте. Всё считается в браузере, сервер не нужен.
+Two 3D camping games on one website. Everything runs in the browser, no game server needed.
 
-| Страница | Что там |
+| Page | What it is |
 | --- | --- |
-| `/` | выбор игры |
-| `/were-here/` | **We're Here!** Автодом с рабочим салоном, гриль, пиво, тяжёлый шар и трюки с черкеской. Интерфейс на английском. [Управление и устройство](were-here/README.md) |
-| `/wild-camp/` | **Дикий кемпинг.** Лесной лагерь, мебель из багажника, костёр, чизбургеры и шашка. Интерфейс на русском, есть сенсорное управление. [Управление и устройство](wild-camp/README.md) |
+| `/` | choose a game |
+| `/were-here/` | **We're Here!** A motorhome with a working interior, a grill, beer, a heavy ball and cherkeska tricks. [Controls and code](were-here/README.md) |
+| `/wild-camp/` | **Wild Camping.** A forest camp: furniture from the trunk, a campfire, cheeseburgers and a shashka sword. Has touch controls. [Controls and code](wild-camp/README.md) |
 
-## Запуск
+## Run it locally
 
-Нужен Node.js 22.12 или новее.
+You need Node.js 22.12 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Сайт откроется на http://localhost:8420.
+The site opens at http://localhost:8420.
 
-- `npm run build` собирает готовый сайт в `dist/`
-- `npm run preview` показывает эту сборку локально
-- `npm test` проверяет физику и правила обеих игр
+- `npm run build` builds the site into `dist/`
+- `npm run preview` serves that build locally
+- `npm test` checks the physics and rules of both games
 
-## Публикация на Vercel
+## Deploy to Vercel
 
-1. На [vercel.com/new](https://vercel.com/new) выберите этот репозиторий.
-2. Нажмите Deploy. Команда сборки и папка `dist` уже указаны в `vercel.json`, переменные окружения не нужны.
+1. Choose this repository at [vercel.com/new](https://vercel.com/new).
+2. Click Deploy. The build command and the `dist` folder are already set in `vercel.json`.
 
-Дальше Vercel сам пересобирает сайт после каждого пуша.
+Vercel then rebuilds the site after every push.
 
-## Папки
+Link previews need the full site address. On Vercel the build picks up the production domain by itself, elsewhere it falls back to `https://rvcamp.vercel.app`. To use another address, set the `SITE_URL` environment variable, for example `https://example.com`.
 
-- `index.html`, `home/` — страница выбора игры
-- `were-here/` — первая игра (three.js 0.188, физика Rapier)
-- `wild-camp/` — вторая игра (three.js 0.170). Её свет и тени настроены под эту версию, поэтому `vite.config.js` подключает игре отдельный пакет `three-170`
-- `test/` — тесты
+## Folders
+
+- `index.html`, `home/` – the page where you choose a game
+- `were-here/` – the first game (three.js 0.188, Rapier physics)
+- `wild-camp/` – the second game (three.js 0.170). Its light and shadows are tuned for that version, so `vite.config.js` gives it a separate package, `three-170`
+- `public/` – icons and link preview images
+- `test/` – tests

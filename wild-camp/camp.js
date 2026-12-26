@@ -82,7 +82,7 @@ function pack(p, w) {
   }
 }
 function stand(p, w, tip) {
-  if (p.pose === 'driver' && Math.abs(w.van.speed) > 0.15) return tip('Остановитесь перед тем, как встать')
+  if (p.pose === 'driver' && Math.abs(w.van.speed) > 0.15) return tip('Stop before you get up')
   if (p.pose === 'chair') {
     const chair = w.gear.find((g) => g.occupant === p.id)
     let spot
@@ -96,7 +96,7 @@ function stand(p, w, tip) {
     }
     if (!spot) {
       chair.stored = true
-      tip('Мало места. Кресло убрано в багажник')
+      tip('Not enough space. The chair is back in the trunk')
     } else Object.assign(p, spot)
     turn(p, p.a)
   } else {
@@ -122,7 +122,7 @@ export function useCamp(p, w, key, hit, tip, effect) {
       p.cigarette = false
       p.puff = 0
       p.discard = 1
-    } else if (!p.cigarette) tip('Сначала достаньте сигарету · 1')
+    } else if (!p.cigarette) tip('Take out a cigarette first · 1')
     return
   }
   if (p.pose) {
@@ -133,7 +133,7 @@ export function useCamp(p, w, key, hit, tip, effect) {
     if (key === 'drop') return pack(p, w)
     if (!use) return
     const plan = placementFor(p, w)
-    if (!plan?.allowed) return tip('Выберите ровное свободное место')
+    if (!plan?.allowed) return tip('Choose a flat, free spot')
     const { gear: g, q } = plan
     Object.assign(g, q, { carrier: null, stage: 0 })
     p.hand = ''
@@ -143,19 +143,19 @@ export function useCamp(p, w, key, hit, tip, effect) {
   if (key === 'primary' || key === 'alt') return false
   if (hit === 'stand') return
   if (hit === 'door' && (use || alt)) {
-    if (Math.abs(v.speed) > 0.05) return tip('Дождитесь полной остановки')
+    if (Math.abs(v.speed) > 0.05) return tip('Wait until the motorhome stops')
     v.speed = 0
     if (!v.door || alt) {
       v.door = !v.door
       if (!v.door && p.cabin) p.cabin.x = Math.min(0.91, p.cabin.x)
       effect('door')
     } else if (p.cabin) {
-      if (!exit(p, w)) tip('Выход занят. Переставьте машину')
-    } else if (!enter(p, v)) tip('Положите крупный предмет · Q')
+      if (!exit(p, w)) tip('The exit is blocked. Move the motorhome')
+    } else if (!enter(p, v)) tip('Put the large item down first · Q')
     return
   }
   if (hit === 'hatch') {
-    if (v.speed) return tip('Дождитесь остановки')
+    if (v.speed) return tip('Wait until the motorhome stops')
     if (key === 'drop') {
       v.hatch = false
       return
@@ -169,9 +169,9 @@ export function useCamp(p, w, key, hit, tip, effect) {
       return
     }
     if (!use) return
-    if (hand) return tip('Сначала освободите руки')
+    if (hand) return tip('Free your hands first')
     const g = w.gear.find((o) => o.stored && o.type === equipment[p.choice])
-    if (!g) return tip('Этот комплект уже достали · F выбрать другой')
+    if (!g) return tip('This set is already out · F to choose another')
     g.stored = false
     g.carrier = p.id
     p.hand = g.type
@@ -181,7 +181,7 @@ export function useCamp(p, w, key, hit, tip, effect) {
   if (p.cabin) {
     if (key === 'drop') {
       if (hand) {
-        if (v.tray) return tip('Тумба занята. Вынесите предмет через дверь')
+        if (v.tray) return tip('The counter is taken. Carry the item out through the door')
         v.tray = hand
         p.hand = ''
       } else v.fridge = false
@@ -191,7 +191,7 @@ export function useCamp(p, w, key, hit, tip, effect) {
       p.eating = 1
       p.snack = ''
       effect('drink')
-      return tip('Вы выпили воды')
+      return tip('You drank some water')
     }
     if (alt && hit === 'fridge' && v.fridge) {
       p.choice = (p.choice + 1) % 3
@@ -199,7 +199,7 @@ export function useCamp(p, w, key, hit, tip, effect) {
     }
     if (!use || !hit) return
     if (Object.hasOwn(seats, hit)) {
-      if (hand) return tip('Освободите руки · Q положить на тумбу')
+      if (hand) return tip('Free your hands · Q to use the counter')
       if (hit === 'driver') v.door = v.hatch = false
       p.pose = hit
       v.seats[hit] = p.id
@@ -215,13 +215,13 @@ export function useCamp(p, w, key, hit, tip, effect) {
         return
       }
       if (hand) {
-        if (!fridgeGoods.includes(hand)) return tip('На тумбу · Q')
+        if (!fridgeGoods.includes(hand)) return tip('Put it on the counter · Q')
         w.stock[hand]++
         p.hand = ''
         return
       }
       const type = fridgeGoods[p.choice]
-      if (!w.stock[type]) return tip('Полка пуста. Запас скоро пополнится')
+      if (!w.stock[type]) return tip('The shelf is empty. It will be restocked soon')
       w.stock[type]--
       p.hand = type
       effect('take')
@@ -239,7 +239,7 @@ export function useCamp(p, w, key, hit, tip, effect) {
         p.hand = 'meat'
         v.pan = 0
         effect('take')
-      } else if (v.pan > 0) tip(v.pan === 1 ? 'Освободите руки' : 'Котлета ещё жарится')
+      } else if (v.pan > 0) tip(v.pan === 1 ? 'Free your hands' : 'The patty is still cooking')
       else if (hand === 'raw') {
         p.hand = ''
         v.pan = 0.001
@@ -257,7 +257,7 @@ export function useCamp(p, w, key, hit, tip, effect) {
   if (!g) return false
   if (alt) {
     if (hand || g.parts.length || g.stage === 2)
-      return tip('Освободите руки, уберите продукты или потушите огонь')
+      return tip('Free your hands, clear the food or put out the fire')
     g.carrier = p.id
     g.stage = 0
     p.hand = g.type
@@ -268,7 +268,7 @@ export function useCamp(p, w, key, hit, tip, effect) {
     g.stage = g.stage === 2 ? 1 : g.stage + 1
     effect(g.stage === 2 ? 'lighter' : 'take')
   } else if (g.type === 'chair') {
-    if (hand && !['burger', 'can', 'bottle'].includes(hand)) return tip('Сначала освободите руки')
+    if (hand && !['burger', 'can', 'bottle'].includes(hand)) return tip('Free your hands first')
     g.occupant = p.id
     p.x = g.x
     p.z = g.z
@@ -282,16 +282,16 @@ export function useCamp(p, w, key, hit, tip, effect) {
         g.parts = []
       } else if (parts.includes('raw')) p.hand = parts.splice(parts.indexOf('raw'), 1)[0]
       else if (parts.length) p.hand = parts.pop()
-      else tip('Продукты в холодильнике внутри автодома')
+      else tip('Food is in the fridge inside the motorhome')
     } else if (['raw', 'meat', 'cheese', 'bun'].includes(hand)) {
       if (
         parts.includes(hand) ||
         (['raw', 'meat'].includes(hand) && parts.some((t) => ['raw', 'meat'].includes(t)))
       )
-        return tip('Этот ингредиент уже на столе')
+        return tip('This ingredient is already on the table')
       parts.push(hand)
       p.hand = ''
-      if (parts.includes('raw')) tip('Сырую котлету нужно пожарить')
-    } else tip('На стол можно класть ингредиенты бургера')
+      if (parts.includes('raw')) tip('The raw patty needs cooking')
+    } else tip('Only burger ingredients go on the table')
   }
 }

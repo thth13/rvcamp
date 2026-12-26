@@ -1,56 +1,58 @@
-# Дикий кемпинг
+# Wild Camping
 
-Одиночная браузерная 3D-игра. Интерфейс на русском, нужен браузер с WebGL 2. Запуск и публикация описаны в [общем README](../README.md). Лагерь живёт, пока открыта страница: сохранений нет.
+A single-player 3D browser game. It needs a browser with WebGL 2. See the [main README](../README.md) for how to run and deploy it. The camp lasts while the page is open: there are no saves.
 
-## Управление
+## Controls
 
-| Клавиши | Действие |
-|---|---|
-| WASD, Shift | Ходить и бежать |
-| Мышь или стрелки | Осмотреться. Щёлкните по игре для захвата мыши. Можно поворачиваться без ограничений по краям окна. В браузерах без поддержки захвата удерживайте кнопку мыши для обзора |
-| E | Взять предмет, использовать мангал или стол, поймать шар, открыть дверь, сесть, встать или выйти |
-| F, затем E | Выбрать предмет в открытом отсеке или сложить пустую мебель, затем взять или поставить её |
-| Q | Положить предмет, вернуть свёрнутый комплект в багажник или закрыть открытый отсек с пустыми руками |
-| 1, 2, 3 | Достать сигарету, сделать затяжку, выбросить |
-| ЛКМ или R | Бросить шар, съесть бургер, выпить пиво или прокрутить шашку |
-| ПКМ или T | Второй трюк с шашкой |
-| W/S, A/D, пробел | Газ и задний ход, поворот, тормоз |
-| Esc | Освободить курсор и открыть меню. «Продолжить» снова закрепляет мышь. Пока меню открыто, игра на паузе |
+| Key | Action |
+| --- | --- |
+| `W A S D`, `Shift` | walk, run |
+| Mouse or arrow keys | look around. Click the game to capture the mouse. If the browser cannot capture it, hold a mouse button |
+| `E` | take an item, use the grill or table, catch the ball, open a door, sit, get up, exit |
+| `F`, then `E` | choose an item in an open compartment or fold empty furniture, then take or place it |
+| `Q` | put an item down, return a folded set to the trunk, or close an open compartment with empty hands |
+| `1`, `2`, `3` | take out a cigarette, take a drag, throw it away |
+| Left button or `R` | throw the ball, eat, drink, spin the sword |
+| Right button or `T` | second sword trick |
+| `W`/`S`, `A`/`D`, `Space` | accelerate and reverse, steer, brake |
+| `Esc` | free the cursor and open the menu. The game is paused while the menu is open |
 
-На сенсорном экране передвигайтесь левым джойстиком и осматривайтесь движением пальца по сцене. Кнопки Л и П заменяют кнопки мыши, кнопка с полоской включает тормоз.
+On a touch screen, walk with the left joystick and drag on the scene to look around. The L and R buttons replace the mouse buttons, the button with a bar is the brake.
 
-## Автодом
+## Motorhome
 
-На стоянке подойдите к двери с правой стороны по ходу движения. Нажмите E, затем пройдите в открытый проём или нажмите E ещё раз. Изнутри выход работает так же. F закрывает открытую дверь. С едой и напитками можно входить и выходить, крупные вещи оставьте снаружи.
+The door is on the right side. Press `E`, then walk through or press `E` again. `F` closes it. You can carry food and drinks in and out, large items stay outside.
 
-- **Кабина.** Наведите прицел на левое переднее кресло и нажмите E. Управление от первого лица. Для выхода из-за руля остановитесь и нажмите E. При посадке водителя дверь и багажник закрываются. Правое кресло пассажирское.
-- **Кухня.** E открывает холодильник, F выбирает продукт, E забирает его. С продуктом в руке E возвращает его на полку. Опустевшая полка пополняется через 30 секунд. Q с пустыми руками закрывает холодильник. E включает воду, F у открытого крана позволяет попить. E на плите с котлетой начинает готовку.
-- **Салон.** E управляет выключателем возле входа, душем и тумбой. Q с предметом оставляет его на свободной тумбе. E на кровати или унитазе занимает место, повторное E поднимает персонажа и в санузле включает смыв.
+- **Cab.** Press `E` on the front left seat to drive in first person. Stop, then press `E` to get up. The door and trunk close when you take the wheel. The right seat is for a passenger.
+- **Kitchen.** `E` opens the fridge, `F` chooses food, `E` takes it or puts it back. An empty shelf is restocked after 30 seconds. `E` turns on the tap, `F` takes a drink from it. Press `E` on the stove with a patty to cook it.
+- **Living area.** `E` works the light switch by the door, the shower and the counter. `Q` leaves an item on the free counter. `E` on the bed or toilet sits you down, `E` again gets you up and flushes the toilet.
 
-## Лагерь
+## Camp
 
-1. Подойдите к задней стенке автодома и откройте багажник на E. Нажимайте F для выбора одного из двух столов, шести кресел или набора для костра. Нажмите E, чтобы взять выбранную вещь.
-2. Повернитесь к свободному месту. Зелёный контур позволяет установить предмет на E. Красный означает, что мешает уклон или другой объект. На кресло можно сесть и встать с него на E. Сидя можно есть и пить. F складывает пустую мебель. Чтобы убрать её в багажник, нажмите Q.
-3. Для костра разместите камни, наведите прицел на них и нажмите E, чтобы сложить дрова. Ещё одно E разжигает костёр. Потушите его на E перед тем, как собрать на F.
-4. Достаньте из холодильника булочки, котлету и сыр. Переносите по одному продукту. Котлету жарьте 6 секунд на мангале или плите. На столе можно временно оставить ингредиенты и забрать на E сначала сырую котлету для жарки, затем остальные продукты по одному. Готовый чизбургер собирается при наличии всех трёх продуктов и жареной котлеты. Заберите его на E и съешьте левой кнопкой мыши.
-5. Банки и бутылки стоят в двух упаковках по шесть штук. Пустая упаковка пополняется через 20 секунд. Шар и шашка находятся возле ящика у автодома.
+1. Open the trunk at the back with `E`. `F` switches between two tables, six chairs and the campfire kit, `E` takes the selected one.
+2. Turn to a free spot. A green outline means `E` will place the item, a red one means the slope or another object is in the way. `E` sits you in a chair and gets you up; you can eat and drink sitting. `F` folds empty furniture, `Q` returns it to the trunk.
+3. For a campfire, place the stones, then press `E` to stack the wood and `E` again to light it. Put it out with `E` before packing it up with `F`.
+4. Carry buns, a patty and cheese from the fridge one at a time. Cook the patty for 6 seconds on the grill or stove. With all three on one table, the cheeseburger is ready: take it with `E`, eat it with the left button. Until then `E` takes back the raw patty first, then the other ingredients.
+5. Cans and bottles come in two packs of six. An empty pack is refilled after 20 seconds. The ball and the sword are by the crate next to the motorhome.
 
-## Устройство проекта
+## Code
 
-- `sim.js` считает лагерь прямо во вкладке с шагом 60 Гц: действия, жарка, пополнение запасов, полёт шара.
-- `camp.js` обрабатывает автодом, мебель и посадку, `world.js` содержит геометрию столкновений, выбор цели и движение.
-- `app.js` отвечает за меню, ввод и звук.
-- `game.js`, `models.js` и `scenery.js` отвечают за Three.js, модели и окружение. Оформление меню находится в `index.html`, `style.css`, SVG и `lake.jpg`.
+- `sim.js` – runs the camp inside the tab, 60 steps per second: actions, cooking, restocking, the ball
+- `camp.js` – motorhome, furniture and seats; `world.js` – collisions, aiming and movement
+- `app.js` – menu, input and sound
+- `game.js`, `models.js`, `scenery.js` – three.js, models and surroundings
+- `terrain.js` – ground height for the land, the motorhome and the player. Collisions use a flat map, slopes only tilt the body
+- `vehicle.js`, `interior.js` – the motorhome outside and inside
 
-## Графика и материалы
+On High and Ultra quality the reflections capture the surroundings while parked and refresh after the motorhome has moved at least 15 m and stopped. Low quality has thinner grass and lower water reflection resolution. Shadow and lake reflection resolution is set when the scene first loads.
 
-Рельеф, освещение и растительность рассчитываются в браузере. `terrain.js` задаёт высоту для земли, транспорта и персонажей. Столкновения считаются на плоской карте. Уклоны влияют на видимый наклон корпуса, физика двигателя от них не меняется.
+Add `?debug` to the address to get the game state as `G` in the console.
 
-Модель в `vehicle.js` состоит из неподвижного кузова, отдельных колёс и подвижной подвески. Модуль `interior.js` строит салон. Для движения внутри используются локальные координаты автодома. На высоком и максимальном качестве карта отражений захватывает окрестности на стоянке и обновляется после перемещения минимум на 15 м и остановки. На ходу используется последний снимок. В экономном режиме снижены плотность травы и разрешение отражений воды. Разрешение карты теней и отражений озера выбирается при первой загрузке сцены.
+## Materials
 
-Панорама и текстуры находятся в `assets`. Исходные материалы [Poly Haven](https://polyhaven.com/license) распространяются по CC0.
+The panorama and textures in `assets` come from [Poly Haven](https://polyhaven.com/license) under CC0.
 
-- [Hilly Terrain 01 (Pure Sky)](https://polyhaven.com/a/hilly_terrain_01_puresky) — панорама HDR 2K.
-- [Sparse Grass](https://polyhaven.com/a/sparse_grass) и [Gravelly Sand](https://polyhaven.com/a/gravelly_sand) — покрытие поляны, дороги и берега.
-- [Rock Face 03](https://polyhaven.com/a/rock_face_03) и [Weathered Planks](https://polyhaven.com/a/weathered_planks) — скалы, камни, причал и ящики.
-- [Fir Tree 01](https://polyhaven.com/a/fir_tree_01) — карты коры и хвои для процедурных деревьев.
+- [Hilly Terrain 01 (Pure Sky)](https://polyhaven.com/a/hilly_terrain_01_puresky) – 2K HDR panorama
+- [Sparse Grass](https://polyhaven.com/a/sparse_grass) and [Gravelly Sand](https://polyhaven.com/a/gravelly_sand) – clearing, road and shore
+- [Rock Face 03](https://polyhaven.com/a/rock_face_03) and [Weathered Planks](https://polyhaven.com/a/weathered_planks) – cliffs, stones, pier and crates
+- [Fir Tree 01](https://polyhaven.com/a/fir_tree_01) – bark and needles for the generated trees

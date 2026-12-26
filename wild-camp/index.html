@@ -1,11 +1,27 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>Дикий кемпинг</title>
-    <meta name="description" content="Кемпинг у лесного озера в браузере: автодом, мангал, костёр и дорога вокруг озера." />
-    <link rel="icon" href="./camper.svg" />
+    <title>Wild Camping: set up camp by a forest lake</title>
+    <meta name="description" content="Unload the motorhome, light a campfire, cook cheeseburgers and drive around the lake. A 3D camping game in your browser, on a computer or a phone.">
+    <meta name="theme-color" content="#123732">
+    <link rel="canonical" href="%SITE_URL%/wild-camp/">
+    <link rel="icon" href="/icons/wild-camp-48.png" type="image/png" sizes="48x48">
+    <link rel="icon" href="/icons/wild-camp.svg" type="image/svg+xml" sizes="any">
+    <link rel="apple-touch-icon" href="/icons/wild-camp-180.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lakeside Camp">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Wild Camping: set up camp by a forest lake">
+    <meta property="og:description" content="Unload the motorhome, light a campfire, cook cheeseburgers and drive around the lake. A 3D camping game in your browser, on a computer or a phone.">
+    <meta property="og:url" content="%SITE_URL%/wild-camp/">
+    <meta property="og:image" content="%SITE_URL%/og/wild-camp.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A motorhome with a red canoe on the roof beside a campfire at a mountain lake">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./app.js"></script>
   </head>
@@ -32,27 +48,27 @@
     </svg>
     <main id="menu">
       <header>
-        <a id="games" href="/"><svg><use href="#back" /></svg>Выбрать другую игру</a>
+        <a id="games" href="/"><svg><use href="#back" /></svg>Choose another game</a>
         <div class="row">
-          <button id="audio" aria-label="Звук">
+          <button id="audio" aria-label="Sound">
             <svg><use href="#sound" /></svg></button
-          ><button id="options" aria-label="Настройки">
+          ><button id="options" aria-label="Settings">
             <svg><use href="#settings" /></svg>
           </button>
         </div>
       </header>
       <section id="home">
-        <img class="logo" src="./title.svg" alt="Дикий кемпинг" />
+        <img class="logo" src="./title.svg" alt="Wild Camping" />
         <button class="big primary" id="start">
-          <svg><use href="#play" /></svg>Начать игру
+          <svg><use href="#play" /></svg>Start game
         </button>
         <button id="help">
-          <svg><use href="#book" /></svg>Как играть
+          <svg><use href="#book" /></svg>How to play
         </button>
       </section>
     </main>
     <div id="hud" hidden>
-      <div class="hudTop"><span id="burgers"></span><button id="pause" aria-label="Меню">☰</button></div>
+      <div class="hudTop"><span id="burgers"></span><button id="pause" aria-label="Menu">☰</button></div>
       <div id="bearing" hidden><span id="needle">↑</span><span id="distance"></span></div>
       <div id="crosshair"></div>
       <div id="prompt"></div>
@@ -63,7 +79,7 @@
       </div>
     </div>
     <dialog id="dialog">
-      <button id="closeDialog" aria-label="Закрыть">
+      <button id="closeDialog" aria-label="Close">
         <svg><use href="#close" /></svg>
       </button>
       <div id="content"></div>

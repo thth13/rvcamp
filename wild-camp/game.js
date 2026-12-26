@@ -33,38 +33,38 @@ function describe(p, w, mobile) {
   let label = hit?.label || ''
 
   if (label) label = 'E · ' + label
-  let keys = mobile ? '' : 'WASD · Ходить    Shift · Бег    Esc · Меню'
+  let keys = mobile ? '' : 'WASD · Walk    Shift · Run    Esc · Menu'
   if (p.pose === 'driver') {
-    keys = 'За рулём    ' + Math.round(Math.abs(w.van.speed) * 3.6) + ' км/ч    Пробел · Тормоз    E · Встать'
+    keys = 'Driving    ' + Math.round(Math.abs(w.van.speed) * 3.6) + ' km/h    Space · Brake    E · Get up'
     label = ''
   } else if (p.pose) {
-    keys = { passenger: 'Пассажир', bed: 'Отдых', wc: 'Санузел', chair: 'Кресло' }[p.pose]
-    if (p.pose === 'chair' && p.hand) keys += p.hand === 'burger' ? '   ЛКМ · Съесть' : '   ЛКМ · Выпить'
+    keys = { passenger: 'Passenger seat', bed: 'Resting', wc: 'Bathroom', chair: 'Chair' }[p.pose]
+    if (p.pose === 'chair' && p.hand) keys += p.hand === 'burger' ? '   LMB · Eat' : '   LMB · Drink'
   } else if (p.hand) {
     const use = {
-      ball: 'ЛКМ · Бросить',
-      blade: 'ЛКМ / ПКМ · Трюки',
-      burger: 'ЛКМ · Съесть',
-      bottle: 'ЛКМ · Выпить',
-      can: 'ЛКМ · Выпить',
+      ball: 'LMB · Throw',
+      blade: 'LMB / RMB · Tricks',
+      burger: 'LMB · Eat',
+      bottle: 'LMB · Drink',
+      can: 'LMB · Drink',
     }
     keys = [
       names[p.hand],
       use[p.hand],
-      isGear(p.hand) ? 'Повернитесь, чтобы выбрать место' : p.cabin ? 'Q · На тумбу' : 'Q · Положить',
+      isGear(p.hand) ? 'Turn to choose a spot' : p.cabin ? 'Q · Put on the counter' : 'Q · Put down',
     ]
       .filter(Boolean)
       .join('     ')
   } else if (p.cabin) {
-    keys = 'Салон    ·    E · Использовать    ·    F · Доп. действие'
+    keys = 'Inside    ·    E · Use    ·    F · Second action'
   } else if (Math.hypot(p.x - w.van.x, p.z - w.van.z) < 9) {
     const q = localPoint(w.van, p)
     keys =
       q.z > 2.65
-        ? 'Багажник · Сзади    /    Вход · Справа по ходу'
-        : 'Вход · Справа по ходу    /    Мебель и костёр · Сзади'
+        ? 'Trunk · At the back    /    Door · On the right side'
+        : 'Door · On the right side    /    Furniture and campfire · At the back'
   }
-  if (p.cigarette) keys += '    2 · Затяжка    3 · Выбросить'
+  if (p.cigarette) keys += '    2 · Take a drag    3 · Throw away'
   return [label, keys]
 }
 export function buildGame(config, onProgress) {
@@ -263,15 +263,15 @@ export function buildGame(config, onProgress) {
     if (!bearing.hidden) {
       const heading = me.cabin ? -bus.rotation.y + look.a : look.a
       needle.style.transform = 'rotate(' + (Math.atan2(-me.x, me.z) - heading) + 'rad)'
-      const text = 'Лагерь · ' + metres + ' м'
+      const text = 'Camp · ' + metres + ' m'
       if (distance.textContent !== text) distance.textContent = text
     }
     const [label, keys] = describe(meView, w, mobile)
     const line = active
       ? plan && !plan.allowed
-        ? 'Здесь мало места или слишком крутой склон'
+        ? 'Not enough space here, or the slope is too steep'
         : label
-      : 'Щёлкните по игре, чтобы закрепить мышь  ·  Esc — меню'
+      : 'Click the game to capture the mouse  ·  Esc: menu'
     if (prompt.textContent !== line) prompt.textContent = line
     if (controls.textContent !== keys) controls.textContent = keys
     renderer.clear()

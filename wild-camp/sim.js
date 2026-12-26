@@ -117,11 +117,11 @@ export class Camp {
         w.grill = 0.001
         p.hand = ''
         effect('sizzle')
-      } else if (!w.grill) tip('Возьмите сырую котлету из холодильника')
+      } else if (!w.grill) tip('Take a raw patty from the fridge')
       else if (w.grill === 1 && !hand) {
         take('meat')
         w.grill = 0
-      } else tip(w.grill === 1 ? 'Сначала освободите руки' : 'Котлета ещё жарится')
+      } else tip(w.grill === 1 ? 'Free your hands first' : 'The patty is still cooking')
       return
     }
     if (hand) return
@@ -131,7 +131,7 @@ export class Camp {
       return
     }
     if (hit in w.stock) {
-      if (!w.stock[hit]) return tip('Новая упаковка скоро появится')
+      if (!w.stock[hit]) return tip('A new pack will be here soon')
       if (!--w.stock[hit]) w.refill[hit] = 20
     }
     if (hit === 'can' || hit === 'bottle') take(hit)

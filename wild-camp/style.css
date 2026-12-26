@@ -1,11 +1,5 @@
 @font-face {
   font-family: Nunito;
-  src: url(../node_modules/@fontsource-variable/nunito/files/nunito-cyrillic-wght-normal.woff2);
-  font-weight: 200 1000;
-  unicode-range: U+0400-04FF;
-}
-@font-face {
-  font-family: Nunito;
   src: url(../node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2);
   font-weight: 200 1000;
 }

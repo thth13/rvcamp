@@ -1,19 +1,19 @@
 // Coordinates in metres. The lake is centred at (0, -55). Heading zero faces north.
 export const names = {
-  raw: 'Сырая котлета',
-  meat: 'Жареная котлета',
-  cheese: 'Сыр',
-  bun: 'Булочки',
-  burger: 'Чизбургер',
-  can: 'Банка пива',
-  bottle: 'Бутылка пива',
-  ball: 'Тяжёлый шар',
-  blade: 'Кавказская шашка',
-  table: 'Складной стол',
-  chair: 'Складное кресло',
-  fire: 'Набор для костра',
-  grill: 'Мангал',
-  van: 'Автодом',
+  raw: 'Raw patty',
+  meat: 'Cooked patty',
+  cheese: 'Cheese',
+  bun: 'Buns',
+  burger: 'Cheeseburger',
+  can: 'Beer can',
+  bottle: 'Beer bottle',
+  ball: 'Heavy ball',
+  blade: 'Shashka sword',
+  table: 'Folding table',
+  chair: 'Folding chair',
+  fire: 'Campfire kit',
+  grill: 'Grill',
+  van: 'Motorhome',
 }
 export const stocks = [
   ['can', -4, 2.6],
@@ -180,10 +180,10 @@ export function target(p, w) {
   if (p.pose)
     return {
       id: 'stand',
-      label: p.pose === 'wc' ? 'Встать и смыть' : p.pose === 'bed' ? 'Подняться с кровати' : 'Встать',
+      label: p.pose === 'wc' ? 'Get up and flush' : p.pose === 'bed' ? 'Get out of bed' : 'Get up',
     }
   if (isGear(p.hand))
-    return { id: 'place', label: 'Разложить · ' + names[p.hand] + '   /   Q · Убрать в багажник' }
+    return { id: 'place', label: 'Set up · ' + names[p.hand] + '   /   Q · Return to the trunk' }
   let best = Infinity,
     result
   const eye = p.cabin || p
@@ -200,13 +200,13 @@ export function target(p, w) {
       result = { id, label }
     }
   }
-  const doorLabel = v.door ? (p.cabin ? 'Выйти' : 'Войти') + '   /   F · Закрыть дверь' : 'Открыть дверь'
+  const doorLabel = v.door ? (p.cabin ? 'Exit' : 'Enter') + '   /   F · Close the door' : 'Open the door'
   if (p.cabin) {
     const station = (id, x, y, z, r, label, limit = 1.7) => test(id, { x, z }, label, r, y, limit)
     station('door', 1.265, 1.71, doorZ, 0.615, doorLabel)
-    station('driver', -0.59, 1.85, -1.415, 0.43, 'Сесть за руль')
-    station('passenger', 0.59, 1.85, -1.415, 0.43, 'Сесть пассажиром')
-    station('tap', -0.86, 1.71, -0.713, 0.35, v.tap ? 'Закрыть кран   /   F · Пить' : 'Открыть кран')
+    station('driver', -0.59, 1.85, -1.415, 0.43, 'Take the wheel')
+    station('passenger', 0.59, 1.85, -1.415, 0.43, 'Sit in the passenger seat')
+    station('tap', -0.86, 1.71, -0.713, 0.35, v.tap ? 'Turn off the tap   /   F · Drink' : 'Turn on the tap')
     station(
       'stove',
       -0.85,
@@ -214,14 +214,14 @@ export function target(p, w) {
       0.025,
       0.36,
       v.pan >= 1
-        ? 'Взять котлету'
+        ? 'Take the patty'
         : v.pan
-          ? 'Жарится · ' + Math.floor(v.pan * 100) + '%'
+          ? 'Cooking · ' + Math.floor(v.pan * 100) + '%'
           : p.hand === 'raw'
-            ? 'Пожарить котлету'
+            ? 'Cook the patty'
             : v.stove
-              ? 'Выключить плиту'
-              : 'Включить плиту',
+              ? 'Turn off the stove'
+              : 'Turn on the stove',
     )
     const food = fridgeGoods[p.choice % fridgeGoods.length]
     station(
@@ -231,16 +231,16 @@ export function target(p, w) {
       0.882,
       0.545,
       !v.fridge
-        ? 'Открыть холодильник'
+        ? 'Open the fridge'
         : p.hand
-          ? 'Вернуть продукт'
-          : 'Взять · ' + names[food] + ' × ' + w.stock[food] + '   /   F · Выбрать   /   Q · Закрыть',
+          ? 'Put the food back'
+          : 'Take · ' + names[food] + ' × ' + w.stock[food] + '   /   F · Next   /   Q · Close',
     )
-    station('light', 1.09, 1.87, 0.078, 0.207, v.lights ? 'Выключить свет' : 'Включить свет')
-    station('wc', 0.785, 1.19, 1.216, 0.465, 'Сесть на унитаз')
-    station('shower', 1.036, 2.12, 1.25, 0.345, v.shower ? 'Выключить душ' : 'Включить душ')
-    station('bed', 0, 1.16, 2.125, 0.77, 'Лечь на кровать', 1.96)
-    station('counter', 0.885, 1.495, 0.398, 0.31, v.tray ? 'Взять · ' + names[v.tray] : 'Положить на тумбу')
+    station('light', 1.09, 1.87, 0.078, 0.207, v.lights ? 'Turn off the light' : 'Turn on the light')
+    station('wc', 0.785, 1.19, 1.216, 0.465, 'Sit on the toilet')
+    station('shower', 1.036, 2.12, 1.25, 0.345, v.shower ? 'Turn off the shower' : 'Turn on the shower')
+    station('bed', 0, 1.16, 2.125, 0.77, 'Lie down on the bed', 1.96)
+    station('counter', 0.885, 1.495, 0.398, 0.31, v.tray ? 'Take · ' + names[v.tray] : 'Put on the counter')
     return result
   }
   const q = localPoint(v, p)
@@ -252,8 +252,8 @@ export function target(p, w) {
       'hatch',
       globalPoint(v, 0, 3),
       v.hatch
-        ? 'Достать · ' + names[type] + ' × ' + left + '   /   F · Выбрать   /   Q · Закрыть'
-        : 'Открыть багажник',
+        ? 'Take out · ' + names[type] + ' × ' + left + '   /   F · Next   /   Q · Close'
+        : 'Open the trunk',
       1.08,
       1.29,
       2.99,
@@ -267,35 +267,35 @@ export function target(p, w) {
     'grill',
     grill,
     !w.grill
-      ? 'Мангал · положить котлету'
+      ? 'Grill · Put the patty on'
       : w.grill >= 1
-        ? 'Забрать котлету'
-        : 'Жарится · ' + Math.floor(w.grill * 100) + '%',
+        ? 'Take the patty'
+        : 'Cooking · ' + Math.floor(w.grill * 100) + '%',
   )
   for (const g of w.gear) {
     if (g.stored || g.carrier) continue
     let label, y
     if (g.type === 'chair') {
-      label = 'Сесть   /   F · Сложить'
+      label = 'Sit   /   F · Fold'
       y = 0.62
     } else if (g.type === 'fire') {
       label =
-        ['Сложить дрова', 'Разжечь костёр', 'Потушить костёр'][g.stage] +
-        (g.stage !== 2 ? '   /   F · Собрать' : '')
+        ['Stack the wood', 'Light the campfire', 'Put out the campfire'][g.stage] +
+        (g.stage !== 2 ? '   /   F · Pack up' : '')
       y = 0.27
     } else {
       const parts = g.parts
       y = 0.78
       label =
         parts.length === 3 && !parts.includes('raw')
-          ? 'Взять чизбургер'
+          ? 'Take the cheeseburger'
           : p.hand
-            ? 'Положить · ' + names[p.hand]
+            ? 'Put down · ' + names[p.hand]
             : parts.includes('raw')
-              ? 'Забрать сырую котлету для жарки'
+              ? 'Take the raw patty to cook it'
               : parts.length
-                ? 'Забрать · ' + names[parts.at(-1)]
-                : 'Стол · булочки, котлета, сыр   /   F · Сложить'
+                ? 'Take · ' + names[parts.at(-1)]
+                : 'Table · Buns, patty, cheese   /   F · Fold'
     }
     test(g.id, g, label, g.r, y)
   }

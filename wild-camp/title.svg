@@ -1,21 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 338">
  <defs>
   <path id="tree" d="M0 0 -15 31 -9 29 -22 50 -13 48 -28 69 -5 66 -5 77 5 77 5 66 28 69 13 48 22 50 9 29 15 31Z"/>
-  <g id="i"><path d="M0 2h19v46L43 1h18v82H42V38L18 83H0Z"/></g>
-  <g id="k"><path d="M0 1h20v32h5L40 0h22L42 40l21 43H40L25 51h-5v32H0Z"/></g>
+  <path id="i" d="M0 1h20v82H0Z"/>
   <g id="letters" fill-rule="evenodd">
-   <g fill="#fff3d2" transform="translate(72 110) scale(1.07 1.15)">
-    <path d="M0 64h7Q16 46 16 1h49v63h7v32H54V83H17v13H0ZM28 64h17V18H34q0 25-6 46"/>
-    <use href="#i" x="77"/><use href="#k" x="146"/><use href="#i" x="215"/><use href="#i" x="284"/>
-    <path d="M294-17l13-3q8 12 16 0l13 3q-4 15-21 15t-21-15"/>
+   <g fill="#fff3d2" transform="translate(82 111) scale(1.3 1.26)">
+    <path d="M0 1h21l9 47L41 8h16l11 40 9-47h21L80 83H61L49 44 37 83H18Z"/>
+    <use href="#i" x="108"/>
+    <path d="M139 1h20v64h29v18h-49Z"/>
+    <path d="M199 1h34q29 0 29 28v26q0 28-29 28h-34ZM219 18v48h12q11 0 11-10V28q0-10-11-10Z"/>
    </g>
-   <g fill="#ffac37" transform="translate(18 222) scale(1.03 1.06)">
-    <use href="#k"/>
-    <path d="M67 0h49v17H87v15h25v17H87v17h30v17H67Z"/>
-    <path d="M124 1h22l15 37 15-37h22v82h-19V38l-14 31h-9l-13-31v45h-19Z"/>
-    <path d="M206 0h59v83h-20V18h-19v65h-20Z"/>
-    <use href="#i" x="273"/>
-    <path d="M342 1h20v31h20V1h20v82h-20V50h-20v33h-20ZM410 1h54v18h-33v64h-21Z"/>
+   <g fill="#ffac37" transform="translate(20 226) scale(1.06 1.04)">
+    <path d="M58 30H39V25Q39 17 30 17 21 17 21 25V59Q21 67 30 67 39 67 39 59V53H58V60Q58 84 29 84 0 84 0 60V24Q0 0 29 0 58 0 58 24Z"/>
+    <path d="M86 1h24l22 82h-21l-4-16H89l-4 16H64ZM93 51h10L98 28Z"/>
+    <path d="M140 1h22l15 37 15-37h22v82h-19V38l-14 31h-9l-13-31v45h-19Z"/>
+    <path d="M224 1h34Q284 1 284 28 284 55 258 55H244v28h-20ZM244 18v20h11q9 0 9-10t-9-10Z"/>
+    <use href="#i" x="293"/>
+    <path d="M323 1h19l22 44V1h19v82h-18L342 39v44h-19Z"/>
+    <path transform="translate(393)" d="M58 28H39V25Q39 17 30 17 21 17 21 25V59Q21 67 30 67 39 67 39 59V54H29V38H58V60Q58 84 29 84 0 84 0 60V24Q0 0 29 0 58 0 58 24Z"/>
    </g>
   </g>
  </defs>

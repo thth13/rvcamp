@@ -131,11 +131,11 @@ function sound() {
 $('audio').onclick = sound
 function settings() {
   popup(
-    'Настройки',
+    'Settings',
     `
-    <label>Чувствительность<input type="range" min=".3" max="2.5" step=".1" id="sens"></label>
-    <label>Качество графики<select id="quality"><option value="0.75">Экономное</option><option value="1">Обычное</option><option value="1.5">Высокое</option><option value="2">Максимальное</option></select></label>
-    <button class="big" id="soundToggle"></button><button class="big primary" id="done">Готово</button>`,
+    <label>Mouse sensitivity<input type="range" min=".3" max="2.5" step=".1" id="sens"></label>
+    <label>Graphics quality<select id="quality"><option value="0.75">Low</option><option value="1">Medium</option><option value="1.5">High</option><option value="2">Ultra</option></select></label>
+    <button class="big" id="soundToggle"></button><button class="big primary" id="done">Done</button>`,
   )
   $('sens').value = config.sensitivity
   $('sens').oninput = (e) => {
@@ -148,7 +148,7 @@ function settings() {
     localStorage.campQuality = config.quality
     game?.resize()
   }
-  const label = () => ($('soundToggle').textContent = 'Звуки ' + (config.audio ? 'включены' : 'выключены'))
+  const label = () => ($('soundToggle').textContent = 'Sound: ' + (config.audio ? 'on' : 'off'))
   label()
   $('soundToggle').onclick = () => {
     sound()
@@ -159,17 +159,17 @@ function settings() {
 $('options').onclick = settings
 function help() {
   popup(
-    'Как играть',
+    'How to play',
     `
-    <p><b>WASD и мышь</b> — ходить и осматриваться. <b>Shift</b> — бежать. Наведите точку на предмет и нажмите <b>E</b>, чтобы взять его или использовать. <b>Q</b> — положить.</p>
-    <p><b>Багажник сзади.</b> Откройте его клавишей E, переключайте комплекты на F, достаньте выбранный на E. Повернитесь и нажмите E на свободном месте. F складывает пустую мебель, Q возвращает её в багажник. Для костра поставьте камни, сложите дрова и разожгите их тремя нажатиями E.</p>
-    <p><b>Холодильник в салоне.</b> Откройте на E, выберите продукт на F, возьмите на E. Q с пустыми руками закрывает отсек. Сырую котлету жарьте на плите или мангале 6 секунд. Положите булочки, сыр и готовую котлету на один стол. E забирает бургер. Если он ещё не готов, E забирает сырую котлету или последний ингредиент.</p>
-    <p><b>ЛКМ</b> — съесть бургер, выпить пиво, бросить шар или крутить шашку. <b>ПКМ</b> — второй трюк. Летящий шар можно подобрать кнопкой <b>E</b>.</p>
-    <p><b>Автодом.</b> E открывает правую дверь. Пройдите через проём или нажмите E ещё раз. F закрывает дверь. Смотрите на предмет и нажимайте E. Q оставляет предмет на тумбе. У открытого крана F позволяет попить.</p>
-    <p><b>За рулём.</b> Сядьте в левое переднее кресло на E. W/S — газ и задний ход, A/D — поворот, пробел — тормоз. E после остановки — встать.</p>
-    <p><b>Сигарета.</b> 1 — достать, 2 — затянуться, 3 — выбросить.</p>
-    <p>Щёлкните по игре, чтобы закрепить мышь. <b>Esc</b> освобождает курсор и ставит игру на паузу. Кнопка «Продолжить» снова закрепляет мышь. На телефоне тяните левый джойстик и водите пальцем по правой части экрана. Кнопки Л и П заменяют ЛКМ и ПКМ.</p>
-    <button class="big primary" id="done">Понятно</button>`,
+    <p><b>WASD and mouse:</b> walk and look around. <b>Shift:</b> run. Point the dot at an item and press <b>E</b> to take or use it. <b>Q</b> puts it down.</p>
+    <p><b>The trunk is at the back.</b> Open it with E, switch between sets with F, take the selected one with E. Turn to a free spot and press E to set it up. F folds empty furniture, Q returns it to the trunk. For a campfire, press E three times: place the stones, stack the wood, light it.</p>
+    <p><b>The fridge is inside the motorhome.</b> Open it with E, choose food with F, take it with E. Q with empty hands closes it. Cook a raw patty on the stove or the grill for 6 seconds. Put buns, cheese and the cooked patty on the same table, then take the burger with E. If it is not ready yet, E takes back the raw patty or the last ingredient.</p>
+    <p><b>Left mouse button (LMB):</b> eat the burger, drink the beer, throw the ball or spin the shashka sword. <b>Right mouse button (RMB):</b> second trick. Press <b>E</b> to catch the ball in flight.</p>
+    <p><b>Motorhome.</b> E opens the door on the right side. Walk through it or press E again. F closes the door. Inside, look at things and press E to use them. Q leaves an item on the counter. When the tap is running, F takes a drink.</p>
+    <p><b>Driving.</b> Press E to sit in the front left seat. W/S: accelerate and reverse. A/D: steer. Space: brake. Stop, then press E to get up.</p>
+    <p><b>Cigarette.</b> 1: take one out, 2: take a drag, 3: throw it away.</p>
+    <p>Click the game to capture the mouse. <b>Esc</b> frees the cursor and pauses the game. “Resume” captures the mouse again. On a phone, use the left joystick to walk and drag on the right side of the screen to look around. The L and R buttons replace LMB and RMB.</p>
+    <button class="big primary" id="done">Got it</button>`,
   )
   $('done').onclick = close
 }
@@ -192,11 +192,11 @@ async function start() {
   if (loading || playing()) return
   loading = true
   $('start').disabled = true
-  tip('Собираем лагерь…')
+  tip('Setting up camp…')
   try {
     if (!game) {
       const { buildGame } = await import('./game.js')
-      game = buildGame(config, (percent) => tip('Загружаем пейзаж · ' + percent + '%'))
+      game = buildGame(config, (percent) => tip('Loading the scenery · ' + percent + '%'))
       game.canvas.addEventListener('pointerdown', press)
       game.canvas.oncontextmenu = (e) => e.preventDefault()
     }
@@ -217,7 +217,7 @@ async function start() {
   } catch (e) {
     console.error(e)
     leave()
-    tip('Не удалось открыть 3D-сцену. Проверьте поддержку WebGL 2 и обновите страницу.')
+    tip('The 3D scene did not open. Check that your browser supports WebGL 2 and reload the page.')
   } finally {
     loading = false
     $('start').disabled = false
@@ -225,13 +225,13 @@ async function start() {
 }
 $('start').onclick = start
 function explainDrag() {
-  tip('Браузер не поддерживает захват мыши. Для обзора удерживайте кнопку мыши.')
+  tip('This browser cannot capture the mouse. Hold a mouse button to look around.')
 }
 function lockFailed() {
   if (!lockPending) return
   lockPending = false
   if (playing() && !dialog.open && !document.pointerLockElement)
-    tip('Браузер не закрепил мышь. Разрешите захват курсора и щёлкните по игре ещё раз.')
+    tip('The browser did not capture the mouse. Allow it and click the game again.')
 }
 function lock() {
   if (lockPending || dialog.open || !playing()) return
@@ -274,11 +274,11 @@ function pause() {
   resetInput()
   document.exitPointerLock?.()
   popup(
-    'На привале',
+    'Paused',
     `
-    <button class="big primary" id="resume">Продолжить</button>
-    <button class="big" id="keys">Как играть</button><button class="big" id="prefs">Настройки</button>
-    <button class="plain" id="quit">Выйти в меню</button>`,
+    <button class="big primary" id="resume">Resume</button>
+    <button class="big" id="keys">How to play</button><button class="big" id="prefs">Settings</button>
+    <button class="plain" id="quit">Exit to menu</button>`,
   )
   $('resume').onclick = resume
   $('keys').onclick = help
@@ -415,8 +415,8 @@ for (const [name, key] of Object.entries({
   E: 'use',
   Q: 'drop',
   F: 'carry',
-  Л: 'primary',
-  П: 'alt',
+  L: 'primary',
+  R: 'alt',
   1: 'smoke',
   2: 'puff',
   3: 'discard',
@@ -452,7 +452,7 @@ function tick(t, dt) {
     camp.advance(dt)
     follow()
   }
-  const line = 'Бургеры · ' + camp.w.burgers
+  const line = 'Burgers · ' + camp.w.burgers
   if ($('burgers').textContent !== line) $('burgers').textContent = line
   game.draw(t, camp.state, look, mobile, active)
 }
